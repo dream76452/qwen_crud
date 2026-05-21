@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Query,Depends,HTTPException
 from schemas import ItemS,ItemResponse
 from models import Item
 from database import get_db,AsyncSession
@@ -20,9 +20,20 @@ async def read(id:int,db:AsyncSession=Depends(get_db)):
     return item
 
 @router.get("/items",response_model=List[ItemResponse])
-async def read_all(db:AsyncSession=Depends(get_db)):
-    items=(await db.execute(select(Item))).scalars().all()
-    return items
+async def read_all(db:AsyncSession=Depends(get_db),skip:int=Query(0,ge=0,description="How much items skip"),
+                   limit:int=Query(20,ge=1,le=100,description="How much items"),
+                   search:str|None=Query(None,description="Search by name")):
+    query=select(Item)
+    if search:
+        query=query.where(Item.name.ilike(f"%{search}%"))
+    if not search:
+        query=query.offset(skip).limit(limit)
+    result=await db.execute(query)
+    return result.scalars().all()
+    
+    #return just all
+    #items=(await db.execute(select(Item))).scalars().all()
+    #return items
 
 @router.put("/item/{id}")
 async def update(id:int,item:ItemS,db:AsyncSession=Depends(get_db)):

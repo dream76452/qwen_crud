@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite-data:/app/db
+      # Для разработки: монтирование кода для hot-reload
+      # - .:/app
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/db/item.db
+      - DEBUG=true
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/items"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  sqlite-data:

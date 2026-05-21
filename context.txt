@@ -1,3 +1,2222 @@
+=== PROJECT STRUCTURE ===
+.git/
+  hooks/
+    applypatch-msg.sample
+    commit-msg.sample
+    fsmonitor-watchman.sample
+    post-update.sample
+    pre-applypatch.sample
+    pre-commit.sample
+    pre-merge-commit.sample
+    pre-push.sample
+    pre-rebase.sample
+    pre-receive.sample
+    prepare-commit-msg.sample
+    push-to-checkout.sample
+    sendemail-validate.sample
+    update.sample
+  info/
+    exclude
+  logs/
+    refs/
+      heads/
+        master
+    HEAD
+  objects/
+    03/
+      b0b876daba2524569252fc583ecd4c42409dfd
+    08/
+      39eb0d103c42424de0e8c166dbc1c2fbce638c
+      dabeacde6c6ce2ba125250b0abc03684dad60c
+    0d/
+      a990a79af0ee4f639b600eef41305346300a7d
+    0e/
+      0d9bbc3cf68cced9dc4134d6a28e78565f9de5
+    11/
+      016301e749297acb67822efc7974ee53c905c6
+    1c/
+      66345773ee053ac4b659a906805946e89a3675
+    2f/
+      26c8b3eab4ea2b1c1af1c70d3cc45777fa97c6
+    4a/
+      1ac4b4898ec8ab91386856bca594ac6d660af7
+    4f/
+      7c9a30f18dee8a0de115f75d72e6ee2d996d31
+    54/
+      ce1ac33fa23bb817269180a76f26c75bb3bb24
+    55/
+      9aa369ea3d2b387c947e276d1f9cb52ad4a9fb
+    58/
+      74a04d949b8989b16eba0b7818fab6114cfae1
+    59/
+      360fad8cbf9dd042a54ceb9196f8b2ecda1765
+    5a/
+      3a6504bdd49769755de5fa0c893f513c2c2e52
+    5b/
+      9993ca2385921dca9766ae442f448b3db5e888
+    5c/
+      4c26b31596f350e53de18982f926b8b95726e7
+    5d/
+      97da9db4fa828608de8cab98265bd882fd5917
+    5f/
+      a916726248989b126abf03358be9c46bf5378e
+    61/
+      371d065535c04c6af9219975df5bb9b8c96b27
+      ddaa7b3c768970ff43caea5a9726c1983caa5a
+    69/
+      555d1b6c2fae6c4e853f113c698cd7b6b547c3
+    70/
+      23993b08c3d15f7e00e84ec0695f353f6ac542
+    78/
+      4dec3067366ef32c48ceb7310ac1111f58394e
+    7d/
+      cafe1097149403f60b805c03017527423870a9
+    87/
+      5fd409971b1a76d1a99ed1ad96511991a28aee
+    8f/
+      a95a973bde265961af37f12eba733cb9fe4fd1
+      c6754eae28f935f383a24bd83bd8ff16a7adf3
+    92/
+      f3a8a694a9dc7987a8963c617040add098c0f6
+    98/
+      e4f9c44effe479ed38c66ba922e7bcc672916f
+    9c/
+      44ff57c010a7170e0b2275b2d9325c8b546272
+    a1/
+      bc70811893333d9b6c7b203c2e275169bb292e
+    a5/
+      bd4a5ff372dfb289594fb67ce1170e2559bf96
+    b2/
+      9bd45bb048f911a322eadd629c4ddaf5bb7e17
+    bf/
+      2ae5b8b9a0cfd0ed7e11bcfe8c24fc615cef00
+    c6/
+      3851e812c57eca7d9806375793ef887b071d93
+      b39db7dd889eaa9c133f3be3b45efa9da35c71
+    d3/
+      648a9765dad1228f970e25638a16b93067eb30
+    e0/
+      b3188e110e362236bb0943794ae7ce64261de7
+    e9/
+      e46317978eb634dcf03e26eb746b96e65ce849
+    eb/
+      4c72d7c83466f25f139d6b127dec16fc1ad42b
+    ec/
+      951e321290dff2b068df346ea0c2d5699e57d4
+      a826af332802e7b60da81155c37800c9c2927f
+    ed/
+      ee95e9856fa948e6abff5b91bcd7d13b7f6f71
+    f0/
+      55c753fcd83354204ed56a834af814d6c85abc
+    f6/
+      a829897f3276b50026e7623324e0106e75347f
+    f7/
+      0db49abd89ff6478b1f2f2babafb88e5ce2672
+    fb/
+      5557d37b8c3361e7eb392546bd1e391400a9c2
+    fd/
+      cb5be9ceb1555e3a86532de01dbf2224878873
+    info/
+    pack/
+  refs/
+    heads/
+      master
+    tags/
+  COMMIT_EDITMSG
+  config
+  description
+  HEAD
+  index
+alembic/
+  versions/
+    6727afde0399_init.py
+    9ddb365c36f5_add_price_to_items.py
+    ce793a6e9f78_add_price_to_item.py
+  env.py
+  README
+  script.py.mako
+.env
+.gitignore
+alembic.ini
+con.txt
+config.py
+database.py
+docker-compose.yml
+Dockerfile
+item.db
+main.py
+models.py
+requirements.txt
+routers.py
+schemas.py
+
+=== FILE CONTENTS ===
+
+--- .git/hooks/applypatch-msg.sample ---
+#!/bin/sh
+#
+# An example hook script to check the commit log message taken by
+# applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.  The hook is
+# allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "applypatch-msg".
+
+. git-sh-setup
+commitmsg="$(git rev-parse --git-path hooks/commit-msg)"
+test -x "$commitmsg" && exec "$commitmsg" ${1+"$@"}
+:
+
+--- .git/hooks/commit-msg.sample ---
+#!/bin/sh
+#
+# An example hook script to check the commit log message.
+# Called by "git commit" with one argument, the name of the file
+# that has the commit message.  The hook should exit with non-zero
+# status after issuing an appropriate message if it wants to stop the
+# commit.  The hook is allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "commit-msg".
+
+# Uncomment the below to add a Signed-off-by line to the message.
+# Doing this in a hook is a bad idea in general, but the prepare-commit-msg
+# hook is more suited to it.
+#
+# SOB=$(git var GIT_AUTHOR_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# grep -qs "^$SOB" "$1" || echo "$SOB" >> "$1"
+
+# This example catches duplicate Signed-off-by lines.
+
+test "" = "$(grep '^Signed-off-by: ' "$1" |
+	 sort | uniq -c | sed -e '/^[ 	]*1[ 	]/d')" || {
+	echo >&2 Duplicate Signed-off-by lines.
+	exit 1
+}
+
+--- .git/hooks/fsmonitor-watchman.sample ---
+#!/usr/bin/perl
+
+use strict;
+use warnings;
+use IPC::Open2;
+
+# An example hook script to integrate Watchman
+# (https://facebook.github.io/watchman/) with git to speed up detecting
+# new and modified files.
+#
+# The hook is passed a version (currently 2) and last update token
+# formatted as a string and outputs to stdout a new update token and
+# all files that have been modified since the update token. Paths must
+# be relative to the root of the working tree and separated by a single NUL.
+#
+# To enable this hook, rename this file to "query-watchman" and set
+# 'git config core.fsmonitor .git/hooks/query-watchman'
+#
+my ($version, $last_update_token) = @ARGV;
+
+# Uncomment for debugging
+# print STDERR "$0 $version $last_update_token\n";
+
+# Check the hook interface version
+if ($version ne 2) {
+	die "Unsupported query-fsmonitor hook version '$version'.\n" .
+	    "Falling back to scanning...\n";
+}
+
+my $git_work_tree = get_working_dir();
+
+my $retry = 1;
+
+my $json_pkg;
+eval {
+	require JSON::XS;
+	$json_pkg = "JSON::XS";
+	1;
+} or do {
+	require JSON::PP;
+	$json_pkg = "JSON::PP";
+};
+
+launch_watchman();
+
+sub launch_watchman {
+	my $o = watchman_query();
+	if (is_work_tree_watched($o)) {
+		output_result($o->{clock}, @{$o->{files}});
+	}
+}
+
+sub output_result {
+	my ($clockid, @files) = @_;
+
+	# Uncomment for debugging watchman output
+	# open (my $fh, ">", ".git/watchman-output.out");
+	# binmode $fh, ":utf8";
+	# print $fh "$clockid\n@files\n";
+	# close $fh;
+
+	binmode STDOUT, ":utf8";
+	print $clockid;
+	print "\0";
+	local $, = "\0";
+	print @files;
+}
+
+sub watchman_clock {
+	my $response = qx/watchman clock "$git_work_tree"/;
+	die "Failed to get clock id on '$git_work_tree'.\n" .
+		"Falling back to scanning...\n" if $? != 0;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub watchman_query {
+	my $pid = open2(\*CHLD_OUT, \*CHLD_IN, 'watchman -j --no-pretty')
+	or die "open2() failed: $!\n" .
+	"Falling back to scanning...\n";
+
+	# In the query expression below we're asking for names of files that
+	# changed since $last_update_token but not from the .git folder.
+	#
+	# To accomplish this, we're using the "since" generator to use the
+	# recency index to select candidate nodes and "fields" to limit the
+	# output to file names only. Then we're using the "expression" term to
+	# further constrain the results.
+	my $last_update_line = "";
+	if (substr($last_update_token, 0, 1) eq "c") {
+		$last_update_token = "\"$last_update_token\"";
+		$last_update_line = qq[\n"since": $last_update_token,];
+	}
+	my $query = <<"	END";
+		["query", "$git_work_tree", {$last_update_line
+			"fields": ["name"],
+			"expression": ["not", ["dirname", ".git"]]
+		}]
+	END
+
+	# Uncomment for debugging the watchman query
+	# open (my $fh, ">", ".git/watchman-query.json");
+	# print $fh $query;
+	# close $fh;
+
+	print CHLD_IN $query;
+	close CHLD_IN;
+	my $response = do {local $/; <CHLD_OUT>};
+
+	# Uncomment for debugging the watch response
+	# open ($fh, ">", ".git/watchman-response.json");
+	# print $fh $response;
+	# close $fh;
+
+	die "Watchman: command returned no output.\n" .
+	"Falling back to scanning...\n" if $response eq "";
+	die "Watchman: command returned invalid output: $response\n" .
+	"Falling back to scanning...\n" unless $response =~ /^\{/;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub is_work_tree_watched {
+	my ($output) = @_;
+	my $error = $output->{error};
+	if ($retry > 0 and $error and $error =~ m/unable to resolve root .* directory (.*) is not watched/) {
+		$retry--;
+		my $response = qx/watchman watch "$git_work_tree"/;
+		die "Failed to make watchman watch '$git_work_tree'.\n" .
+		    "Falling back to scanning...\n" if $? != 0;
+		$output = $json_pkg->new->utf8->decode($response);
+		$error = $output->{error};
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		# Uncomment for debugging watchman output
+		# open (my $fh, ">", ".git/watchman-output.out");
+		# close $fh;
+
+		# Watchman will always return all files on the first query so
+		# return the fast "everything is dirty" flag to git and do the
+		# Watchman query just to get it over with now so we won't pay
+		# the cost in git to look up each individual file.
+		my $o = watchman_clock();
+		$error = $output->{error};
+
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		output_result($o->{clock}, ("/"));
+		$last_update_token = $o->{clock};
+
+		eval { launch_watchman() };
+		return 0;
+	}
+
+	die "Watchman: $error.\n" .
+	"Falling back to scanning...\n" if $error;
+
+	return 1;
+}
+
+sub get_working_dir {
+	my $working_dir;
+	if ($^O =~ 'msys' || $^O =~ 'cygwin') {
+		$working_dir = Win32::GetCwd();
+		$working_dir =~ tr/\\/\//;
+	} else {
+		require Cwd;
+		$working_dir = Cwd::cwd();
+	}
+
+	return $working_dir;
+}
+
+--- .git/hooks/post-update.sample ---
+#!/bin/sh
+#
+# An example hook script to prepare a packed repository for use over
+# dumb transports.
+#
+# To enable this hook, rename this file to "post-update".
+
+exec git update-server-info
+
+--- .git/hooks/pre-applypatch.sample ---
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed
+# by applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-applypatch".
+
+. git-sh-setup
+precommit="$(git rev-parse --git-path hooks/pre-commit)"
+test -x "$precommit" && exec "$precommit" ${1+"$@"}
+:
+
+--- .git/hooks/pre-commit.sample ---
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git commit" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message if
+# it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-commit".
+
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+	against=HEAD
+else
+	# Initial commit: diff against an empty tree object
+	against=$(git hash-object -t tree /dev/null)
+fi
+
+# If you want to allow non-ASCII filenames set this variable to true.
+allownonascii=$(git config --type=bool hooks.allownonascii)
+
+# Redirect output to stderr.
+exec 1>&2
+
+# Cross platform projects tend to avoid non-ASCII filenames; prevent
+# them from being added to the repository. We exploit the fact that the
+# printable range starts at the space character and ends with tilde.
+if [ "$allownonascii" != "true" ] &&
+	# Note that the use of brackets around a tr range is ok here, (it's
+	# even required, for portability to Solaris 10's /usr/bin/tr), since
+	# the square bracket bytes happen to fall in the designated range.
+	test $(git diff-index --cached --name-only --diff-filter=A -z $against |
+	  LC_ALL=C tr -d '[ -~]\0' | wc -c) != 0
+then
+	cat <<\EOF
+Error: Attempt to add a non-ASCII file name.
+
+This can cause problems if you want to work with people on other platforms.
+
+To be portable it is advisable to rename the file.
+
+If you know what you are doing you can disable this check using:
+
+  git config hooks.allownonascii true
+EOF
+	exit 1
+fi
+
+# If there are whitespace errors, print the offending file names and fail.
+exec git diff-index --check --cached $against --
+
+--- .git/hooks/pre-merge-commit.sample ---
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git merge" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message to
+# stderr if it wants to stop the merge commit.
+#
+# To enable this hook, rename this file to "pre-merge-commit".
+
+. git-sh-setup
+test -x "$GIT_DIR/hooks/pre-commit" &&
+        exec "$GIT_DIR/hooks/pre-commit"
+:
+
+--- .git/hooks/pre-push.sample ---
+#!/bin/sh
+
+# An example hook script to verify what is about to be pushed.  Called by "git
+# push" after it has checked the remote status, but before anything has been
+# pushed.  If this script exits with a non-zero status nothing will be pushed.
+#
+# This hook is called with the following parameters:
+#
+# $1 -- Name of the remote to which the push is being done
+# $2 -- URL to which the push is being done
+#
+# If pushing without using a named remote those arguments will be equal.
+#
+# Information about the commits which are being pushed is supplied as lines to
+# the standard input in the form:
+#
+#   <local ref> <local oid> <remote ref> <remote oid>
+#
+# This sample shows how to prevent push of commits where the log message starts
+# with "WIP" (work in progress).
+
+remote="$1"
+url="$2"
+
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+
+while read local_ref local_oid remote_ref remote_oid
+do
+	if test "$local_oid" = "$zero"
+	then
+		# Handle delete
+		:
+	else
+		if test "$remote_oid" = "$zero"
+		then
+			# New branch, examine all commits
+			range="$local_oid"
+		else
+			# Update to existing branch, examine new commits
+			range="$remote_oid..$local_oid"
+		fi
+
+		# Check for WIP commit
+		commit=$(git rev-list -n 1 --grep '^WIP' "$range")
+		if test -n "$commit"
+		then
+			echo >&2 "Found WIP commit in $local_ref, not pushing"
+			exit 1
+		fi
+	fi
+done
+
+exit 0
+
+--- .git/hooks/pre-rebase.sample ---
+#!/bin/sh
+#
+# Copyright (c) 2006, 2008 Junio C Hamano
+#
+# The "pre-rebase" hook is run just before "git rebase" starts doing
+# its job, and can prevent the command from running by exiting with
+# non-zero status.
+#
+# The hook is called with the following parameters:
+#
+# $1 -- the upstream the series was forked from.
+# $2 -- the branch being rebased (or empty when rebasing the current branch).
+#
+# This sample shows how to prevent topic branches that are already
+# merged to 'next' branch from getting rebased, because allowing it
+# would result in rebasing already published history.
+
+publish=next
+basebranch="$1"
+if test "$#" = 2
+then
+	topic="refs/heads/$2"
+else
+	topic=`git symbolic-ref HEAD` ||
+	exit 0 ;# we do not interrupt rebasing detached HEAD
+fi
+
+case "$topic" in
+refs/heads/??/*)
+	;;
+*)
+	exit 0 ;# we do not interrupt others.
+	;;
+esac
+
+# Now we are dealing with a topic branch being rebased
+# on top of master.  Is it OK to rebase it?
+
+# Does the topic really exist?
+git show-ref -q "$topic" || {
+	echo >&2 "No such branch $topic"
+	exit 1
+}
+
+# Is topic fully merged to master?
+not_in_master=`git rev-list --pretty=oneline ^master "$topic"`
+if test -z "$not_in_master"
+then
+	echo >&2 "$topic is fully merged to master; better remove it."
+	exit 1 ;# we could allow it, but there is no point.
+fi
+
+# Is topic ever merged to next?  If so you should not be rebasing it.
+only_next_1=`git rev-list ^master "^$topic" ${publish} | sort`
+only_next_2=`git rev-list ^master           ${publish} | sort`
+if test "$only_next_1" = "$only_next_2"
+then
+	not_in_topic=`git rev-list "^$topic" master`
+	if test -z "$not_in_topic"
+	then
+		echo >&2 "$topic is already up to date with master"
+		exit 1 ;# we could allow it, but there is no point.
+	else
+		exit 0
+	fi
+else
+	not_in_next=`git rev-list --pretty=oneline ^${publish} "$topic"`
+	/usr/bin/perl -e '
+		my $topic = $ARGV[0];
+		my $msg = "* $topic has commits already merged to public branch:\n";
+		my (%not_in_next) = map {
+			/^([0-9a-f]+) /;
+			($1 => 1);
+		} split(/\n/, $ARGV[1]);
+		for my $elem (map {
+				/^([0-9a-f]+) (.*)$/;
+				[$1 => $2];
+			} split(/\n/, $ARGV[2])) {
+			if (!exists $not_in_next{$elem->[0]}) {
+				if ($msg) {
+					print STDERR $msg;
+					undef $msg;
+				}
+				print STDERR " $elem->[1]\n";
+			}
+		}
+	' "$topic" "$not_in_next" "$not_in_master"
+	exit 1
+fi
+
+<<\DOC_END
+
+This sample hook safeguards topic branches that have been
+published from being rewound.
+
+The workflow assumed here is:
+
+ * Once a topic branch forks from "master", "master" is never
+   merged into it again (either directly or indirectly).
+
+ * Once a topic branch is fully cooked and merged into "master",
+   it is deleted.  If you need to build on top of it to correct
+   earlier mistakes, a new topic branch is created by forking at
+   the tip of the "master".  This is not strictly necessary, but
+   it makes it easier to keep your history simple.
+
+ * Whenever you need to test or publish your changes to topic
+   branches, merge them into "next" branch.
+
+The script, being an example, hardcodes the publish branch name
+to be "next", but it is trivial to make it configurable via
+$GIT_DIR/config mechanism.
+
+With this workflow, you would want to know:
+
+(1) ... if a topic branch has ever been merged to "next".  Young
+    topic branches can have stupid mistakes you would rather
+    clean up before publishing, and things that have not been
+    merged into other branches can be easily rebased without
+    affecting other people.  But once it is published, you would
+    not want to rewind it.
+
+(2) ... if a topic branch has been fully merged to "master".
+    Then you can delete it.  More importantly, you should not
+    build on top of it -- other people may already want to
+    change things related to the topic as patches against your
+    "master", so if you need further changes, it is better to
+    fork the topic (perhaps with the same name) afresh from the
+    tip of "master".
+
+Let's look at this example:
+
+		   o---o---o---o---o---o---o---o---o---o "next"
+		  /       /           /           /
+		 /   a---a---b A     /           /
+		/   /               /           /
+	       /   /   c---c---c---c B         /
+	      /   /   /             \         /
+	     /   /   /   b---b C     \       /
+	    /   /   /   /             \     /
+    ---o---o---o---o---o---o---o---o---o---o---o "master"
+
+
+A, B and C are topic branches.
+
+ * A has one fix since it was merged up to "next".
+
+ * B has finished.  It has been fully merged up to "master" and "next",
+   and is ready to be deleted.
+
+ * C has not merged to "next" at all.
+
+We would want to allow C to be rebased, refuse A, and encourage
+B to be deleted.
+
+To compute (1):
+
+	git rev-list ^master ^topic next
+	git rev-list ^master        next
+
+	if these match, topic has not merged in next at all.
+
+To compute (2):
+
+	git rev-list master..topic
+
+	if this is empty, it is fully merged to "master".
+
+DOC_END
+
+--- .git/hooks/pre-receive.sample ---
+#!/bin/sh
+#
+# An example hook script to make use of push options.
+# The example simply echoes all push options that start with 'echoback='
+# and rejects all pushes when the "reject" push option is used.
+#
+# To enable this hook, rename this file to "pre-receive".
+
+if test -n "$GIT_PUSH_OPTION_COUNT"
+then
+	i=0
+	while test "$i" -lt "$GIT_PUSH_OPTION_COUNT"
+	do
+		eval "value=\$GIT_PUSH_OPTION_$i"
+		case "$value" in
+		echoback=*)
+			echo "echo from the pre-receive-hook: ${value#*=}" >&2
+			;;
+		reject)
+			exit 1
+		esac
+		i=$((i + 1))
+	done
+fi
+
+--- .git/hooks/prepare-commit-msg.sample ---
+#!/bin/sh
+#
+# An example hook script to prepare the commit log message.
+# Called by "git commit" with the name of the file that has the
+# commit message, followed by the description of the commit
+# message's source.  The hook's purpose is to edit the commit
+# message file.  If the hook fails with a non-zero status,
+# the commit is aborted.
+#
+# To enable this hook, rename this file to "prepare-commit-msg".
+
+# This hook includes three examples. The first one removes the
+# "# Please enter the commit message..." help message.
+#
+# The second includes the output of "git diff --name-status -r"
+# into the message, just before the "git status" output.  It is
+# commented because it doesn't cope with --amend or with squashed
+# commits.
+#
+# The third example adds a Signed-off-by line to the message, that can
+# still be edited.  This is rarely a good idea.
+
+COMMIT_MSG_FILE=$1
+COMMIT_SOURCE=$2
+SHA1=$3
+
+/usr/bin/perl -i.bak -ne 'print unless(m/^. Please enter the commit message/..m/^#$/)' "$COMMIT_MSG_FILE"
+
+# case "$COMMIT_SOURCE,$SHA1" in
+#  ,|template,)
+#    /usr/bin/perl -i.bak -pe '
+#       print "\n" . `git diff --cached --name-status -r`
+# 	 if /^#/ && $first++ == 0' "$COMMIT_MSG_FILE" ;;
+#  *) ;;
+# esac
+
+# SOB=$(git var GIT_COMMITTER_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# git interpret-trailers --in-place --trailer "$SOB" "$COMMIT_MSG_FILE"
+# if test -z "$COMMIT_SOURCE"
+# then
+#   /usr/bin/perl -i.bak -pe 'print "\n" if !$first_line++' "$COMMIT_MSG_FILE"
+# fi
+
+--- .git/hooks/push-to-checkout.sample ---
+#!/bin/sh
+
+# An example hook script to update a checked-out tree on a git push.
+#
+# This hook is invoked by git-receive-pack(1) when it reacts to git
+# push and updates reference(s) in its repository, and when the push
+# tries to update the branch that is currently checked out and the
+# receive.denyCurrentBranch configuration variable is set to
+# updateInstead.
+#
+# By default, such a push is refused if the working tree and the index
+# of the remote repository has any difference from the currently
+# checked out commit; when both the working tree and the index match
+# the current commit, they are updated to match the newly pushed tip
+# of the branch. This hook is to be used to override the default
+# behaviour; however the code below reimplements the default behaviour
+# as a starting point for convenient modification.
+#
+# The hook receives the commit with which the tip of the current
+# branch is going to be updated:
+commit=$1
+
+# It can exit with a non-zero status to refuse the push (when it does
+# so, it must not modify the index or the working tree).
+die () {
+	echo >&2 "$*"
+	exit 1
+}
+
+# Or it can make any necessary changes to the working tree and to the
+# index to bring them to the desired state when the tip of the current
+# branch is updated to the new commit, and exit with a zero status.
+#
+# For example, the hook can simply run git read-tree -u -m HEAD "$1"
+# in order to emulate git fetch that is run in the reverse direction
+# with git push, as the two-tree form of git read-tree -u -m is
+# essentially the same as git switch or git checkout that switches
+# branches while keeping the local changes in the working tree that do
+# not interfere with the difference between the branches.
+
+# The below is a more-or-less exact translation to shell of the C code
+# for the default behaviour for git's push-to-checkout hook defined in
+# the push_to_deploy() function in builtin/receive-pack.c.
+#
+# Note that the hook will be executed from the repository directory,
+# not from the working tree, so if you want to perform operations on
+# the working tree, you will have to adapt your code accordingly, e.g.
+# by adding "cd .." or using relative paths.
+
+if ! git update-index -q --ignore-submodules --refresh
+then
+	die "Up-to-date check failed"
+fi
+
+if ! git diff-files --quiet --ignore-submodules --
+then
+	die "Working directory has unstaged changes"
+fi
+
+# This is a rough translation of:
+#
+#   head_has_history() ? "HEAD" : EMPTY_TREE_SHA1_HEX
+if git cat-file -e HEAD 2>/dev/null
+then
+	head=HEAD
+else
+	head=$(git hash-object -t tree --stdin </dev/null)
+fi
+
+if ! git diff-index --quiet --cached --ignore-submodules $head --
+then
+	die "Working directory has staged changes"
+fi
+
+if ! git read-tree -u -m "$commit"
+then
+	die "Could not update working tree to new HEAD"
+fi
+
+--- .git/hooks/sendemail-validate.sample ---
+#!/bin/sh
+
+# An example hook script to validate a patch (and/or patch series) before
+# sending it via email.
+#
+# The hook should exit with non-zero status after issuing an appropriate
+# message if it wants to prevent the email(s) from being sent.
+#
+# To enable this hook, rename this file to "sendemail-validate".
+#
+# By default, it will only check that the patch(es) can be applied on top of
+# the default upstream branch without conflicts in a secondary worktree. After
+# validation (successful or not) of the last patch of a series, the worktree
+# will be deleted.
+#
+# The following config variables can be set to change the default remote and
+# remote ref that are used to apply the patches against:
+#
+#   sendemail.validateRemote (default: origin)
+#   sendemail.validateRemoteRef (default: HEAD)
+#
+# Replace the TODO placeholders with appropriate checks according to your
+# needs.
+
+validate_cover_letter () {
+	file="$1"
+	# TODO: Replace with appropriate checks (e.g. spell checking).
+	true
+}
+
+validate_patch () {
+	file="$1"
+	# Ensure that the patch applies without conflicts.
+	git am -3 "$file" || return
+	# TODO: Replace with appropriate checks for this patch
+	# (e.g. checkpatch.pl).
+	true
+}
+
+validate_series () {
+	# TODO: Replace with appropriate checks for the whole series
+	# (e.g. quick build, coding style checks, etc.).
+	true
+}
+
+# main -------------------------------------------------------------------------
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = 1
+then
+	remote=$(git config --default origin --get sendemail.validateRemote) &&
+	ref=$(git config --default HEAD --get sendemail.validateRemoteRef) &&
+	worktree=$(mktemp --tmpdir -d sendemail-validate.XXXXXXX) &&
+	git worktree add -fd --checkout "$worktree" "refs/remotes/$remote/$ref" &&
+	git config --replace-all sendemail.validateWorktree "$worktree"
+else
+	worktree=$(git config --get sendemail.validateWorktree)
+fi || {
+	echo "sendemail-validate: error: failed to prepare worktree" >&2
+	exit 1
+}
+
+unset GIT_DIR GIT_WORK_TREE
+cd "$worktree" &&
+
+if grep -q "^diff --git " "$1"
+then
+	validate_patch "$1"
+else
+	validate_cover_letter "$1"
+fi &&
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = "$GIT_SENDEMAIL_FILE_TOTAL"
+then
+	git config --unset-all sendemail.validateWorktree &&
+	trap 'git worktree remove -ff "$worktree"' EXIT &&
+	validate_series
+fi
+
+--- .git/hooks/update.sample ---
+#!/bin/sh
+#
+# An example hook script to block unannotated tags from entering.
+# Called by "git receive-pack" with arguments: refname sha1-old sha1-new
+#
+# To enable this hook, rename this file to "update".
+#
+# Config
+# ------
+# hooks.allowunannotated
+#   This boolean sets whether unannotated tags will be allowed into the
+#   repository.  By default they won't be.
+# hooks.allowdeletetag
+#   This boolean sets whether deleting tags will be allowed in the
+#   repository.  By default they won't be.
+# hooks.allowmodifytag
+#   This boolean sets whether a tag may be modified after creation. By default
+#   it won't be.
+# hooks.allowdeletebranch
+#   This boolean sets whether deleting branches will be allowed in the
+#   repository.  By default they won't be.
+# hooks.denycreatebranch
+#   This boolean sets whether remotely creating branches will be denied
+#   in the repository.  By default this is allowed.
+#
+
+# --- Command line
+refname="$1"
+oldrev="$2"
+newrev="$3"
+
+# --- Safety check
+if [ -z "$GIT_DIR" ]; then
+	echo "Don't run this script from the command line." >&2
+	echo " (if you want, you could supply GIT_DIR then run" >&2
+	echo "  $0 <ref> <oldrev> <newrev>)" >&2
+	exit 1
+fi
+
+if [ -z "$refname" -o -z "$oldrev" -o -z "$newrev" ]; then
+	echo "usage: $0 <ref> <oldrev> <newrev>" >&2
+	exit 1
+fi
+
+# --- Config
+allowunannotated=$(git config --type=bool hooks.allowunannotated)
+allowdeletebranch=$(git config --type=bool hooks.allowdeletebranch)
+denycreatebranch=$(git config --type=bool hooks.denycreatebranch)
+allowdeletetag=$(git config --type=bool hooks.allowdeletetag)
+allowmodifytag=$(git config --type=bool hooks.allowmodifytag)
+
+# check for no description
+projectdesc=$(sed -e '1q' "$GIT_DIR/description")
+case "$projectdesc" in
+"Unnamed repository"* | "")
+	echo "*** Project description file hasn't been set" >&2
+	exit 1
+	;;
+esac
+
+# --- Check types
+# if $newrev is 0000...0000, it's a commit to delete a ref.
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+if [ "$newrev" = "$zero" ]; then
+	newrev_type=delete
+else
+	newrev_type=$(git cat-file -t $newrev)
+fi
+
+case "$refname","$newrev_type" in
+	refs/tags/*,commit)
+		# un-annotated tag
+		short_refname=${refname##refs/tags/}
+		if [ "$allowunannotated" != "true" ]; then
+			echo "*** The un-annotated tag, $short_refname, is not allowed in this repository" >&2
+			echo "*** Use 'git tag [ -a | -s ]' for tags you want to propagate." >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,delete)
+		# delete tag
+		if [ "$allowdeletetag" != "true" ]; then
+			echo "*** Deleting a tag is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,tag)
+		# annotated tag
+		if [ "$allowmodifytag" != "true" ] && git rev-parse $refname > /dev/null 2>&1
+		then
+			echo "*** Tag '$refname' already exists." >&2
+			echo "*** Modifying a tag is not allowed in this repository." >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,commit)
+		# branch
+		if [ "$oldrev" = "$zero" -a "$denycreatebranch" = "true" ]; then
+			echo "*** Creating a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,delete)
+		# delete branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/remotes/*,commit)
+		# tracking branch
+		;;
+	refs/remotes/*,delete)
+		# delete tracking branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a tracking branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	*)
+		# Anything else (is there anything else?)
+		echo "*** Update hook: unknown type of update to ref $refname of type $newrev_type" >&2
+		exit 1
+		;;
+esac
+
+# --- Finished
+exit 0
+
+--- .git/info/exclude ---
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+
+--- .git/logs/refs/heads/master ---
+0000000000000000000000000000000000000000 2f26c8b3eab4ea2b1c1af1c70d3cc45777fa97c6 dream76452 <vdcgvdcg4@gmail.com> 1778862779 +0300	commit (initial): fall_async
+2f26c8b3eab4ea2b1c1af1c70d3cc45777fa97c6 5a3a6504bdd49769755de5fa0c893f513c2c2e52 dream76452 <vdcgvdcg4@gmail.com> 1779291739 +0300	commit: alembic
+
+--- .git/logs/HEAD ---
+0000000000000000000000000000000000000000 2f26c8b3eab4ea2b1c1af1c70d3cc45777fa97c6 dream76452 <vdcgvdcg4@gmail.com> 1778862779 +0300	commit (initial): fall_async
+2f26c8b3eab4ea2b1c1af1c70d3cc45777fa97c6 5a3a6504bdd49769755de5fa0c893f513c2c2e52 dream76452 <vdcgvdcg4@gmail.com> 1779291739 +0300	commit: alembic
+
+--- .git/objects/03/b0b876daba2524569252fc583ecd4c42409dfd ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/08/39eb0d103c42424de0e8c166dbc1c2fbce638c ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/08/dabeacde6c6ce2ba125250b0abc03684dad60c ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/0d/a990a79af0ee4f639b600eef41305346300a7d ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/0e/0d9bbc3cf68cced9dc4134d6a28e78565f9de5 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/11/016301e749297acb67822efc7974ee53c905c6 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/1c/66345773ee053ac4b659a906805946e89a3675 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/2f/26c8b3eab4ea2b1c1af1c70d3cc45777fa97c6 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/4a/1ac4b4898ec8ab91386856bca594ac6d660af7 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/4f/7c9a30f18dee8a0de115f75d72e6ee2d996d31 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/54/ce1ac33fa23bb817269180a76f26c75bb3bb24 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/55/9aa369ea3d2b387c947e276d1f9cb52ad4a9fb ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/58/74a04d949b8989b16eba0b7818fab6114cfae1 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/59/360fad8cbf9dd042a54ceb9196f8b2ecda1765 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/5a/3a6504bdd49769755de5fa0c893f513c2c2e52 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/5b/9993ca2385921dca9766ae442f448b3db5e888 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/5c/4c26b31596f350e53de18982f926b8b95726e7 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/5d/97da9db4fa828608de8cab98265bd882fd5917 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/5f/a916726248989b126abf03358be9c46bf5378e ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/61/371d065535c04c6af9219975df5bb9b8c96b27 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/61/ddaa7b3c768970ff43caea5a9726c1983caa5a ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/69/555d1b6c2fae6c4e853f113c698cd7b6b547c3 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/70/23993b08c3d15f7e00e84ec0695f353f6ac542 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/78/4dec3067366ef32c48ceb7310ac1111f58394e ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/7d/cafe1097149403f60b805c03017527423870a9 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/87/5fd409971b1a76d1a99ed1ad96511991a28aee ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/8f/a95a973bde265961af37f12eba733cb9fe4fd1 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/8f/c6754eae28f935f383a24bd83bd8ff16a7adf3 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/92/f3a8a694a9dc7987a8963c617040add098c0f6 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/98/e4f9c44effe479ed38c66ba922e7bcc672916f ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/9c/44ff57c010a7170e0b2275b2d9325c8b546272 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/a1/bc70811893333d9b6c7b203c2e275169bb292e ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/a5/bd4a5ff372dfb289594fb67ce1170e2559bf96 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/b2/9bd45bb048f911a322eadd629c4ddaf5bb7e17 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/bf/2ae5b8b9a0cfd0ed7e11bcfe8c24fc615cef00 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/c6/3851e812c57eca7d9806375793ef887b071d93 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/c6/b39db7dd889eaa9c133f3be3b45efa9da35c71 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/d3/648a9765dad1228f970e25638a16b93067eb30 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/e0/b3188e110e362236bb0943794ae7ce64261de7 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/e9/e46317978eb634dcf03e26eb746b96e65ce849 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/eb/4c72d7c83466f25f139d6b127dec16fc1ad42b ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/ec/951e321290dff2b068df346ea0c2d5699e57d4 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/ec/a826af332802e7b60da81155c37800c9c2927f ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/ed/ee95e9856fa948e6abff5b91bcd7d13b7f6f71 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/f0/55c753fcd83354204ed56a834af814d6c85abc ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/f6/a829897f3276b50026e7623324e0106e75347f ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/f7/0db49abd89ff6478b1f2f2babafb88e5ce2672 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/fb/5557d37b8c3361e7eb392546bd1e391400a9c2 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/objects/fd/cb5be9ceb1555e3a86532de01dbf2224878873 ---
+[Binary or non-UTF-8 file omitted]
+--- .git/refs/heads/master ---
+5a3a6504bdd49769755de5fa0c893f513c2c2e52
+
+--- .git/COMMIT_EDITMSG ---
+alembic
+
+--- .git/config ---
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+
+--- .git/description ---
+Unnamed repository; edit this file 'description' to name the repository.
+
+--- .git/HEAD ---
+ref: refs/heads/master
+
+--- .git/index ---
+[Binary or non-UTF-8 file omitted]
+--- alembic/versions/6727afde0399_init.py ---
+"""init
+
+Revision ID: 6727afde0399
+Revises: 
+Create Date: 2026-05-18 20:13:23.232911
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = '6727afde0399'
+down_revision: Union[str, Sequence[str], None] = None
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+--- alembic/versions/9ddb365c36f5_add_price_to_items.py ---
+"""add price to items
+
+Revision ID: 9ddb365c36f5
+Revises: ce793a6e9f78
+Create Date: 2026-05-19 19:40:30.649223
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = '9ddb365c36f5'
+down_revision: Union[str, Sequence[str], None] = 'ce793a6e9f78'
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+--- alembic/versions/ce793a6e9f78_add_price_to_item.py ---
+"""add price to item
+
+Revision ID: ce793a6e9f78
+Revises: 6727afde0399
+Create Date: 2026-05-19 19:02:57.495567
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = 'ce793a6e9f78'
+down_revision: Union[str, Sequence[str], None] = '6727afde0399'
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    with op.batch_alter_table('items', schema=None) as batch_op:
+        batch_op.add_column(sa.Column('price', sa.Integer(), nullable=True))
+
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    with op.batch_alter_table('items', schema=None) as batch_op:
+        batch_op.drop_column('price')
+
+    # ### end Alembic commands ###
+
+--- alembic/env.py ---
+import asyncio
+from logging.config import fileConfig
+
+from sqlalchemy import pool
+from sqlalchemy.ext.asyncio import async_engine_from_config
+from alembic import context
+
+# ⚠️ Make sure this import path matches your project structure
+from models import Base,Item
+
+config = context.config
+
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+# 🔑 IMPORTANT: Remove `target_metadata = None`!
+# Overwriting it with None disables autogenerate completely.
+target_metadata = Base.metadata
+
+def run_migrations_offline() -> None:
+    """Run migrations in 'offline' mode."""
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+        render_as_batch=True,  # Required for SQLite
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+def do_run_migrations(connection):
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        render_as_batch=True,  # Required for SQLite
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+async def run_async_migrations() -> None:
+    """Run migrations in 'online' mode with async engine."""
+    connectable = async_engine_from_config(
+        config.get_section(config.config_ini_section, {}),
+        prefix="sqlalchemy.",
+        poolclass=pool.NullPool,
+    )
+
+    async with connectable.connect() as connection:
+        await connection.run_sync(do_run_migrations)
+
+    await connectable.dispose()
+
+def run_migrations_online() -> None:
+    asyncio.run(run_async_migrations())
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
+
+--- alembic/README ---
+Generic single-database configuration.
+--- alembic/script.py.mako ---
+"""${message}
+
+Revision ID: ${up_revision}
+Revises: ${down_revision | comma,n}
+Create Date: ${create_date}
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+${imports if imports else ""}
+
+# revision identifiers, used by Alembic.
+revision: str = ${repr(up_revision)}
+down_revision: Union[str, Sequence[str], None] = ${repr(down_revision)}
+branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
+depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    ${upgrades if upgrades else "pass"}
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    ${downgrades if downgrades else "pass"}
+
+--- .env ---
+DATABASE_URL=sqlite+aiosqlite:////./item.db
+DEBUG=true
+--- .gitignore ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+.env
+.git/
+.idea/
+.vscode/
+.pytest_cache/
+htmlcov/
+dist/
+build/
+*.egg-info/
+--- alembic.ini ---
+# A generic, single database configuration.
+
+[alembic]
+# path to migration scripts.
+# this is typically a path given in POSIX (e.g. forward slashes)
+# format, relative to the token %(here)s which refers to the location of this
+# ini file
+script_location = alembic
+
+# template used to generate migration file names; The default value is %%(rev)s_%%(slug)s
+# Uncomment the line below if you want the files to be prepended with date and time
+# see https://alembic.sqlalchemy.org/en/latest/tutorial.html#editing-the-ini-file
+# for all available tokens
+# file_template = %%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d%%(minute).2d-%%(rev)s_%%(slug)s
+# Or organize into date-based subdirectories (requires recursive_version_locations = true)
+# file_template = %%(year)d/%%(month).2d/%%(day).2d_%%(hour).2d%%(minute).2d_%%(second).2d_%%(rev)s_%%(slug)s
+
+# sys.path path, will be prepended to sys.path if present.
+# defaults to the current working directory.  for multiple paths, the path separator
+# is defined by "path_separator" below.
+prepend_sys_path = .
+
+
+# timezone to use when rendering the date within the migration file
+# as well as the filename.
+# If specified, requires the tzdata library which can be installed by adding
+# `alembic[tz]` to the pip requirements.
+# string value is passed to ZoneInfo()
+# leave blank for localtime
+# timezone =
+
+# max length of characters to apply to the "slug" field
+# truncate_slug_length = 40
+
+# set to 'true' to run the environment during
+# the 'revision' command, regardless of autogenerate
+# revision_environment = false
+
+# set to 'true' to allow .pyc and .pyo files without
+# a source .py file to be detected as revisions in the
+# versions/ directory
+# sourceless = false
+
+# version location specification; This defaults
+# to <script_location>/versions.  When using multiple version
+# directories, initial revisions must be specified with --version-path.
+# The path separator used here should be the separator specified by "path_separator"
+# below.
+# version_locations = %(here)s/bar:%(here)s/bat:%(here)s/alembic/versions
+
+# path_separator; This indicates what character is used to split lists of file
+# paths, including version_locations and prepend_sys_path within configparser
+# files such as alembic.ini.
+# The default rendered in new alembic.ini files is "os", which uses os.pathsep
+# to provide os-dependent path splitting.
+#
+# Note that in order to support legacy alembic.ini files, this default does NOT
+# take place if path_separator is not present in alembic.ini.  If this
+# option is omitted entirely, fallback logic is as follows:
+#
+# 1. Parsing of the version_locations option falls back to using the legacy
+#    "version_path_separator" key, which if absent then falls back to the legacy
+#    behavior of splitting on spaces and/or commas.
+# 2. Parsing of the prepend_sys_path option falls back to the legacy
+#    behavior of splitting on spaces, commas, or colons.
+#
+# Valid values for path_separator are:
+#
+# path_separator = :
+# path_separator = ;
+# path_separator = space
+# path_separator = newline
+#
+# Use os.pathsep. Default configuration used for new projects.
+path_separator = os
+
+# set to 'true' to search source files recursively
+# in each "version_locations" directory
+# new in Alembic version 1.10
+# recursive_version_locations = false
+
+# the output encoding used when revision files
+# are written from script.py.mako
+# output_encoding = utf-8
+
+# database URL.  This is consumed by the user-maintained env.py script only.
+# other means of configuring database URLs may be customized within the env.py
+# file.
+sqlalchemy.url = sqlite+aiosqlite:///./item.db
+
+
+[post_write_hooks]
+# post_write_hooks defines scripts or Python functions that are run
+# on newly generated revision scripts.  See the documentation for further
+# detail and examples
+
+# format using "black" - use the console_scripts runner, against the "black" entrypoint
+# hooks = black
+# black.type = console_scripts
+# black.entrypoint = black
+# black.options = -l 79 REVISION_SCRIPT_FILENAME
+
+# lint with attempts to fix using "ruff" - use the module runner, against the "ruff" module
+# hooks = ruff
+# ruff.type = module
+# ruff.module = ruff
+# ruff.options = check --fix REVISION_SCRIPT_FILENAME
+
+# Alternatively, use the exec runner to execute a binary found on your PATH
+# hooks = ruff
+# ruff.type = exec
+# ruff.executable = ruff
+# ruff.options = check --fix REVISION_SCRIPT_FILENAME
+
+# Logging configuration.  This is also consumed by the user-maintained
+# env.py script only.
+[loggers]
+keys = root,sqlalchemy,alembic
+
+[handlers]
+keys = console
+
+[formatters]
+keys = generic
+
+[logger_root]
+level = WARNING
+handlers = console
+qualname =
+
+[logger_sqlalchemy]
+level = WARNING
+handlers =
+qualname = sqlalchemy.engine
+
+[logger_alembic]
+level = INFO
+handlers =
+qualname = alembic
+
+[handler_console]
+class = StreamHandler
+args = (sys.stderr,)
+level = NOTSET
+formatter = generic
+
+[formatter_generic]
+format = %(levelname)-5.5s [%(name)s] %(message)s
+datefmt = %H:%M:%S
+
+--- con.txt ---
+# .gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+.env
+.git/
+.idea/
+.vscode/
+.pytest_cache/
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+#cash install depends
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy code
+COPY . .
+
+# make dir for sqlite
+RUN mkdir -p /app/db && chown -R 1000:1000 /app
+
+EXPOSE 8000
+
+# run
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# alembic/README
+Generic single-database configuration.
+
+# alembic/env.py
+import asyncio
+from logging.config import fileConfig
+
+from sqlalchemy import pool
+from sqlalchemy.ext.asyncio import async_engine_from_config
+from alembic import context
+
+# ⚠️ Make sure this import path matches your project structure
+from models import Base,Item
+
+config = context.config
+
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+# 🔑 IMPORTANT: Remove `target_metadata = None`!
+# Overwriting it with None disables autogenerate completely.
+target_metadata = Base.metadata
+
+def run_migrations_offline() -> None:
+    """Run migrations in 'offline' mode."""
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+        render_as_batch=True,  # Required for SQLite
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+def do_run_migrations(connection):
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        render_as_batch=True,  # Required for SQLite
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+async def run_async_migrations() -> None:
+    """Run migrations in 'online' mode with async engine."""
+    connectable = async_engine_from_config(
+        config.get_section(config.config_ini_section, {}),
+        prefix="sqlalchemy.",
+        poolclass=pool.NullPool,
+    )
+
+    async with connectable.connect() as connection:
+        await connection.run_sync(do_run_migrations)
+
+    await connectable.dispose()
+
+def run_migrations_online() -> None:
+    asyncio.run(run_async_migrations())
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
+
+
+# alembic/script.py.mako
+"""${message}
+
+Revision ID: ${up_revision}
+Revises: ${down_revision | comma,n}
+Create Date: ${create_date}
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+${imports if imports else ""}
+
+# revision identifiers, used by Alembic.
+revision: str = ${repr(up_revision)}
+down_revision: Union[str, Sequence[str], None] = ${repr(down_revision)}
+branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
+depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    ${upgrades if upgrades else "pass"}
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    ${downgrades if downgrades else "pass"}
+
+
+# alembic/versions/6727afde0399_init.py
+"""init
+
+Revision ID: 6727afde0399
+Revises: 
+Create Date: 2026-05-18 20:13:23.232911
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = '6727afde0399'
+down_revision: Union[str, Sequence[str], None] = None
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+# alembic/versions/9ddb365c36f5_add_price_to_items.py
+"""add price to items
+
+Revision ID: 9ddb365c36f5
+Revises: ce793a6e9f78
+Create Date: 2026-05-19 19:40:30.649223
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = '9ddb365c36f5'
+down_revision: Union[str, Sequence[str], None] = 'ce793a6e9f78'
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+# alembic/versions/ce793a6e9f78_add_price_to_item.py
+"""add price to item
+
+Revision ID: ce793a6e9f78
+Revises: 6727afde0399
+Create Date: 2026-05-19 19:02:57.495567
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = 'ce793a6e9f78'
+down_revision: Union[str, Sequence[str], None] = '6727afde0399'
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    with op.batch_alter_table('items', schema=None) as batch_op:
+        batch_op.add_column(sa.Column('price', sa.Integer(), nullable=True))
+
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    with op.batch_alter_table('items', schema=None) as batch_op:
+        batch_op.drop_column('price')
+
+    # ### end Alembic commands ###
+
+
+# alembic.ini
+# A generic, single database configuration.
+
+[alembic]
+# path to migration scripts.
+# this is typically a path given in POSIX (e.g. forward slashes)
+# format, relative to the token %(here)s which refers to the location of this
+# ini file
+script_location = alembic
+
+# template used to generate migration file names; The default value is %%(rev)s_%%(slug)s
+# Uncomment the line below if you want the files to be prepended with date and time
+# see https://alembic.sqlalchemy.org/en/latest/tutorial.html#editing-the-ini-file
+# for all available tokens
+# file_template = %%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d%%(minute).2d-%%(rev)s_%%(slug)s
+# Or organize into date-based subdirectories (requires recursive_version_locations = true)
+# file_template = %%(year)d/%%(month).2d/%%(day).2d_%%(hour).2d%%(minute).2d_%%(second).2d_%%(rev)s_%%(slug)s
+
+# sys.path path, will be prepended to sys.path if present.
+# defaults to the current working directory.  for multiple paths, the path separator
+# is defined by "path_separator" below.
+prepend_sys_path = .
+
+
+# timezone to use when rendering the date within the migration file
+# as well as the filename.
+# If specified, requires the tzdata library which can be installed by adding
+# `alembic[tz]` to the pip requirements.
+# string value is passed to ZoneInfo()
+# leave blank for localtime
+# timezone =
+
+# max length of characters to apply to the "slug" field
+# truncate_slug_length = 40
+
+# set to 'true' to run the environment during
+# the 'revision' command, regardless of autogenerate
+# revision_environment = false
+
+# set to 'true' to allow .pyc and .pyo files without
+# a source .py file to be detected as revisions in the
+# versions/ directory
+# sourceless = false
+
+# version location specification; This defaults
+# to <script_location>/versions.  When using multiple version
+# directories, initial revisions must be specified with --version-path.
+# The path separator used here should be the separator specified by "path_separator"
+# below.
+# version_locations = %(here)s/bar:%(here)s/bat:%(here)s/alembic/versions
+
+# path_separator; This indicates what character is used to split lists of file
+# paths, including version_locations and prepend_sys_path within configparser
+# files such as alembic.ini.
+# The default rendered in new alembic.ini files is "os", which uses os.pathsep
+# to provide os-dependent path splitting.
+#
+# Note that in order to support legacy alembic.ini files, this default does NOT
+# take place if path_separator is not present in alembic.ini.  If this
+# option is omitted entirely, fallback logic is as follows:
+#
+# 1. Parsing of the version_locations option falls back to using the legacy
+#    "version_path_separator" key, which if absent then falls back to the legacy
+#    behavior of splitting on spaces and/or commas.
+# 2. Parsing of the prepend_sys_path option falls back to the legacy
+#    behavior of splitting on spaces, commas, or colons.
+#
+# Valid values for path_separator are:
+#
+# path_separator = :
+# path_separator = ;
+# path_separator = space
+# path_separator = newline
+#
+# Use os.pathsep. Default configuration used for new projects.
+path_separator = os
+
+# set to 'true' to search source files recursively
+# in each "version_locations" directory
+# new in Alembic version 1.10
+# recursive_version_locations = false
+
+# the output encoding used when revision files
+# are written from script.py.mako
+# output_encoding = utf-8
+
+# database URL.  This is consumed by the user-maintained env.py script only.
+# other means of configuring database URLs may be customized within the env.py
+# file.
+sqlalchemy.url = sqlite+aiosqlite:///./item.db
+
+
+[post_write_hooks]
+# post_write_hooks defines scripts or Python functions that are run
+# on newly generated revision scripts.  See the documentation for further
+# detail and examples
+
+# format using "black" - use the console_scripts runner, against the "black" entrypoint
+# hooks = black
+# black.type = console_scripts
+# black.entrypoint = black
+# black.options = -l 79 REVISION_SCRIPT_FILENAME
+
+# lint with attempts to fix using "ruff" - use the module runner, against the "ruff" module
+# hooks = ruff
+# ruff.type = module
+# ruff.module = ruff
+# ruff.options = check --fix REVISION_SCRIPT_FILENAME
+
+# Alternatively, use the exec runner to execute a binary found on your PATH
+# hooks = ruff
+# ruff.type = exec
+# ruff.executable = ruff
+# ruff.options = check --fix REVISION_SCRIPT_FILENAME
+
+# Logging configuration.  This is also consumed by the user-maintained
+# env.py script only.
+[loggers]
+keys = root,sqlalchemy,alembic
+
+[handlers]
+keys = console
+
+[formatters]
+keys = generic
+
+[logger_root]
+level = WARNING
+handlers = console
+qualname =
+
+[logger_sqlalchemy]
+level = WARNING
+handlers =
+qualname = sqlalchemy.engine
+
+[logger_alembic]
+level = INFO
+handlers =
+qualname = alembic
+
+[handler_console]
+class = StreamHandler
+args = (sys.stderr,)
+level = NOTSET
+formatter = generic
+
+[formatter_generic]
+format = %(levelname)-5.5s [%(name)s] %(message)s
+datefmt = %H:%M:%S
+
+
+# con.txt
+# .gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+.env
+.git/
+.idea/
+.vscode/
+.pytest_cache/
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+#cash install depends
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy code
+COPY . .
+
+# make dir for sqlite
+RUN mkdir -p /app/db && chown -R 1000:1000 /app
+
+EXPOSE 8000
+
+# run
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# alembic/README
+Generic single-database configuration.
+
+# alembic/env.py
+import asyncio
+from logging.config import fileConfig
+
+from sqlalchemy import pool
+from sqlalchemy.ext.asyncio import async_engine_from_config
+from alembic import context
+
+# ⚠️ Make sure this import path matches your project structure
+from models import Base,Item
+
+config = context.config
+
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+# 🔑 IMPORTANT: Remove `target_metadata = None`!
+# Overwriting it with None disables autogenerate completely.
+target_metadata = Base.metadata
+
+def run_migrations_offline() -> None:
+    """Run migrations in 'offline' mode."""
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+        render_as_batch=True,  # Required for SQLite
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+def do_run_migrations(connection):
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        render_as_batch=True,  # Required for SQLite
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+async def run_async_migrations() -> None:
+    """Run migrations in 'online' mode with async engine."""
+    connectable = async_engine_from_config(
+        config.get_section(config.config_ini_section, {}),
+        prefix="sqlalchemy.",
+        poolclass=pool.NullPool,
+    )
+
+    async with connectable.connect() as connection:
+        await connection.run_sync(do_run_migrations)
+
+    await connectable.dispose()
+
+def run_migrations_online() -> None:
+    asyncio.run(run_async_migrations())
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
+
+
+# alembic/script.py.mako
+"""${message}
+
+Revision ID: ${up_revision}
+Revises: ${down_revision | comma,n}
+Create Date: ${create_date}
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+${imports if imports else ""}
+
+# revision identifiers, used by Alembic.
+revision: str = ${repr(up_revision)}
+down_revision: Union[str, Sequence[str], None] = ${repr(down_revision)}
+branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
+depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    ${upgrades if upgrades else "pass"}
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    ${downgrades if downgrades else "pass"}
+
+
+# alembic/versions/6727afde0399_init.py
+"""init
+
+Revision ID: 6727afde0399
+Revises: 
+Create Date: 2026-05-18 20:13:23.232911
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = '6727afde0399'
+down_revision: Union[str, Sequence[str], None] = None
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+# alembic/versions/9ddb365c36f5_add_price_to_items.py
+"""add price to items
+
+Revision ID: 9ddb365c36f5
+Revises: ce793a6e9f78
+Create Date: 2026-05-19 19:40:30.649223
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = '9ddb365c36f5'
+down_revision: Union[str, Sequence[str], None] = 'ce793a6e9f78'
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    pass
+    # ### end Alembic commands ###
+
+
+# alembic/versions/ce793a6e9f78_add_price_to_item.py
+"""add price to item
+
+Revision ID: ce793a6e9f78
+Revises: 6727afde0399
+Create Date: 2026-05-19 19:02:57.495567
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision: str = 'ce793a6e9f78'
+down_revision: Union[str, Sequence[str], None] = '6727afde0399'
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    with op.batch_alter_table('items', schema=None) as batch_op:
+        batch_op.add_column(sa.Column('price', sa.Integer(), nullable=True))
+
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    with op.batch_alter_table('items', schema=None) as batch_op:
+        batch_op.drop_column('price')
+
+    # ### end Alembic commands ###
+
+
+
+
+# config.py
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    DATABASE_URL: str = "sqlite+aiosqlite:////app/db/item.db"
+    DEBUG: bool = False
+    model_config = {"env_file": ".env", "extra": "ignore"}
+
+settings = Settings()
+
+# context.txt
 # alembic\env.py
 import asyncio
 from logging.config import fileConfig
@@ -465,3 +2684,408 @@ class ItemResponse(BaseModel):
      class Config:
           from_attributes=True
 
+
+
+# database.py
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from config import settings
+engine=create_async_engine(settings.DATABASE_URL,echo=True)
+async_session=async_sessionmaker(bind=engine,class_=AsyncSession)
+async def get_db():
+    async with async_session() as session:
+        yield session
+
+
+# docker-compose.yml
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite-data:/app/db
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/db/item.db
+      DEBUG: "false"
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+
+# main.py
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from database import engine
+from routers import router
+from models import Base
+import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    #if alembic u dont need
+    #async with engine.begin() as conn:
+        #await conn.run_sync(Base.metadata.create_all)
+    yield
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+if __name__=="__main__":
+    uvicorn.run("main:app",reload=True,port=8000)
+
+
+# models.py
+from sqlalchemy.orm import declarative_base
+from sqlalchemy import Column,Integer,String
+Base=declarative_base()
+class Item(Base):
+    __tablename__ = "items"
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    description = Column(String)
+    price=Column(Integer)
+
+# read.py
+#!/usr/bin/env python3
+"""
+Recursively reads text/code files from a FastAPI project.
+Output format: # relative/path/to/file\n<content>\n
+Optimized to skip venv, caches, DBs, secrets, and binaries.
+"""
+import sys
+from pathlib import Path
+
+def is_ignored(path: Path) -> bool:
+    # 🚫 Skip common virtual env, cache, build, and IDE directories
+    ignore_dirs = {
+        '.venv', 'venv', 'env', '.git', '__pycache__', '.pytest_cache',
+        '.mypy_cache', 'htmlcov', 'dist', 'build', '.eggs', 'node_modules',
+        '.idea', '.vscode', '.ruff_cache'
+    }
+    if any(part in ignore_dirs for part in path.parts):
+        return True
+
+    # 🚫 Skip sensitive or irrelevant files
+    ignore_files = {
+        '.env', '.env.local', '.env.prod', '.env.test',
+        '.DS_Store', 'Thumbs.db', 'poetry.lock', 'pipfile.lock', 'uv.lock'
+    }
+    if path.name in ignore_files:
+        return True
+
+    # 🚫 Skip binary, media, archive, and compiled extensions
+    ignore_exts = {
+        '.pyc', '.pyo', '.db', '.sqlite', '.sqlite3', '.log',
+        '.png', '.jpg', '.jpeg', '.gif', '.bmp', '.svg', '.ico',
+        '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.zip', '.tar',
+        '.gz', '.bz2', '.7z', '.rar', '.mp3', '.mp4', '.wav',
+        '.avi', '.mov', '.mkv', '.woff', '.woff2', '.ttf', '.eot'
+    }
+    if path.suffix.lower() in ignore_exts:
+        return True
+
+    # 📏 Skip files larger than 1MB (prevents context/memory bloat)
+    try:
+        if path.stat().st_size > 1_000_000:
+            return True
+    except OSError:
+        return True
+
+    return False
+
+def read_fastapi_project(directory: str, output_file: str = None):
+    target = Path(directory)
+    if not target.is_dir():
+        print(f"❌ Error: '{directory}' is not a valid directory.")
+        return
+
+    out = open(output_file, 'w', encoding='utf-8') if output_file else None
+    files_processed = 0
+
+    for file_path in sorted(target.rglob('*')):
+        if not file_path.is_file() or is_ignored(file_path):
+            continue
+
+        try:
+            content = file_path.read_text(encoding='utf-8')
+            relative_path = file_path.relative_to(target)
+            
+            # 🔧 Your requested format
+            block = f"# {relative_path}\n{content}\n\n"
+
+            if out:
+                out.write(block)
+            else:
+                print(block, end='')
+            files_processed += 1
+
+        except UnicodeDecodeError:
+            continue  # Silently skip non-UTF-8/binary files
+        except Exception as e:
+            msg = f"# {file_path.relative_to(target)}\n[Read error: {e}]\n\n"
+            if out: out.write(msg)
+            else: print(msg, end='')
+
+    if out:
+        out.close()
+    print(f"✅ Processed {files_processed} files." + 
+          (f" Output saved to '{output_file}'" if output_file else ""))
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: python read_fastapi_files.py <project_directory> [output_file.txt]")
+        sys.exit(1)
+        
+    directory = sys.argv[1]
+    output = sys.argv[2] if len(sys.argv) > 2 else None
+    read_fastapi_project(directory, output)
+
+# routers.py
+from fastapi import APIRouter,Query,Depends,HTTPException
+from schemas import ItemS,ItemResponse
+from models import Item
+from database import get_db,AsyncSession
+from typing import List
+from sqlalchemy import select
+router=APIRouter()
+@router.post("/items",response_model=ItemResponse)
+async def create(item:ItemS,db:AsyncSession=Depends(get_db)):
+    item=Item(**item.model_dump())
+    db.add(item)
+    await db.commit()
+    await db.refresh(item)
+    return item
+@router.get("/items/{id}",response_model=ItemResponse)
+async def read(id:int,db:AsyncSession=Depends(get_db)):
+    item=(await db.get(Item,id))
+    if not item:
+        raise HTTPException(status_code=404,detail="Item not found")
+    return item
+
+@router.get("/items",response_model=List[ItemResponse])
+async def read_all(db:AsyncSession=Depends(get_db),skip:int=Query(0,ge=0,description="How much items skip"),
+                   limit:int=Query(20,ge=1,le=100,description="How much items"),
+                   search:str|None=Query(None,description="Search by name")):
+    query=select(Item)
+    if search:
+        query=query.where(Item.name.ilike(f"%{search}%"))
+    if not search:
+        query=query.offset(skip).limit(limit)
+    result=await db.execute(query)
+    return result.scalars().all()
+    
+    #return just all
+    #items=(await db.execute(select(Item))).scalars().all()
+    #return items
+
+@router.put("/item/{id}")
+async def update(id:int,item:ItemS,db:AsyncSession=Depends(get_db)):
+    db_item=(await db.get(Item,id))
+    if not db_item:
+        raise HTTPException(status_code=404,detail="Item not found")
+    for key,value in item.model_dump().items():
+        setattr(db_item,key,value)
+    await db.commit()
+    return "Item has been update"
+    
+@router.delete("/items/{id}")
+async def delete(id:int,db:AsyncSession=Depends(get_db)):
+    db_item=(await db.get(Item,id))
+    if not db_item:
+        raise HTTPException(status_code=404,detail="Item not found")
+    await db.delete(db_item)
+    await db.commit()
+    return "Item has been delete"
+
+
+# schemas.py
+from pydantic import BaseModel,Field
+class ItemS(BaseModel):
+    name:str=Field(...,min_length=1,max_length=100)
+    description:str=Field(...,min_length=1,max_length=100)
+    price:int=0
+
+class ItemResponse(BaseModel):
+     id:int
+     name:str
+     description:str
+     price:int|None
+     model_config={"from_attributes":True}
+
+
+--- config.py ---
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    DATABASE_URL: str = "sqlite+aiosqlite:////app/db/item.db"
+    DEBUG: bool = False
+    model_config = {"env_file": ".env", "extra": "ignore"}
+
+settings = Settings()
+--- database.py ---
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from config import settings
+engine=create_async_engine(settings.DATABASE_URL,echo=True)
+async_session=async_sessionmaker(bind=engine,class_=AsyncSession)
+async def get_db():
+    async with async_session() as session:
+        yield session
+
+--- docker-compose.yml ---
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite-data:/app/db
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/db/item.db
+      DEBUG: "false"
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+--- Dockerfile ---
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+#cash install depends
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy code
+COPY . .
+
+# make dir for sqlite
+RUN mkdir -p /app/db && chown -R 1000:1000 /app
+
+EXPOSE 8000
+
+# run
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+--- item.db ---
+[Binary or non-UTF-8 file omitted]
+--- main.py ---
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from database import engine
+from routers import router
+from models import Base
+import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    #if alembic u dont need
+    #async with engine.begin() as conn:
+        #await conn.run_sync(Base.metadata.create_all)
+    yield
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+if __name__=="__main__":
+    uvicorn.run("main:app",reload=True,port=8000)
+
+--- models.py ---
+from sqlalchemy.orm import declarative_base
+from sqlalchemy import Column,Integer,String
+Base=declarative_base()
+class Item(Base):
+    __tablename__ = "items"
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    description = Column(String)
+    price=Column(Integer)
+--- requirements.txt ---
+[Binary or non-UTF-8 file omitted]
+--- routers.py ---
+from fastapi import APIRouter,Query,Depends,HTTPException
+from schemas import ItemS,ItemResponse
+from models import Item
+from database import get_db,AsyncSession
+from typing import List
+from sqlalchemy import select
+router=APIRouter()
+@router.post("/items",response_model=ItemResponse)
+async def create(item:ItemS,db:AsyncSession=Depends(get_db)):
+    item=Item(**item.model_dump())
+    db.add(item)
+    await db.commit()
+    await db.refresh(item)
+    return item
+@router.get("/items/{id}",response_model=ItemResponse)
+async def read(id:int,db:AsyncSession=Depends(get_db)):
+    item=(await db.get(Item,id))
+    if not item:
+        raise HTTPException(status_code=404,detail="Item not found")
+    return item
+
+@router.get("/items",response_model=List[ItemResponse])
+async def read_all(db:AsyncSession=Depends(get_db),skip:int=Query(0,ge=0,description="How much items skip"),
+                   limit:int=Query(20,ge=1,le=100,description="How much items"),
+                   search:str|None=Query(None,description="Search by name")):
+    query=select(Item)
+    if search:
+        query=query.where(Item.name.ilike(f"%{search}%"))
+    if not search:
+        query=query.offset(skip).limit(limit)
+    result=await db.execute(query)
+    return result.scalars().all()
+    
+    #return just all
+    #items=(await db.execute(select(Item))).scalars().all()
+    #return items
+
+@router.put("/item/{id}")
+async def update(id:int,item:ItemS,db:AsyncSession=Depends(get_db)):
+    db_item=(await db.get(Item,id))
+    if not db_item:
+        raise HTTPException(status_code=404,detail="Item not found")
+    for key,value in item.model_dump().items():
+        setattr(db_item,key,value)
+    await db.commit()
+    return "Item has been update"
+    
+@router.delete("/items/{id}")
+async def delete(id:int,db:AsyncSession=Depends(get_db)):
+    db_item=(await db.get(Item,id))
+    if not db_item:
+        raise HTTPException(status_code=404,detail="Item not found")
+    await db.delete(db_item)
+    await db.commit()
+    return "Item has been delete"
+
+--- schemas.py ---
+from pydantic import BaseModel,Field
+class ItemS(BaseModel):
+    name:str=Field(...,min_length=1,max_length=100)
+    description:str=Field(...,min_length=1,max_length=100)
+    price:int=0
+
+class ItemResponse(BaseModel):
+     id:int
+     name:str
+     description:str
+     price:int|None
+     model_config={"from_attributes":True}
